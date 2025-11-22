@@ -6,10 +6,13 @@ import json
 # -----------------------------
 #   CONFIG
 # -----------------------------
-SENSOR_URL = "http://localhost:3000/api/sensor"     # عدّلها لو السيرفر ع السحابة
+# SENSOR_URL = "https://next-js-test-nabtax-frontend.vercel.app/api/sensor"     # عدّلها لو السيرفر ع السحابة
+# ACTUATOR_URL = "https://next-js-test-nabtax-frontend.vercel.app/api/actuator"
+
+SENSOR_URL = "http://localhost:3000/api/sensor"
 ACTUATOR_URL = "http://localhost:3000/api/actuator"
 
-SENSOR_INTERVAL = 60     # كل دقيقة
+SENSOR_INTERVAL = 10     # كل 10 ثواني
 ACT_INTERVAL = 30        # كل 30 ثانية
 
 
@@ -37,7 +40,7 @@ def send_sensor_data():
     data = [
         {"type": "temperature", "value": t, "stage": "test"},
         {"type": "humidity", "value": h, "stage": "test"},
-        {"type": "sound", "value": s, "stage": "test"}
+        {"type": "ph", "value": s, "stage": "test"}
     ]
 
     payload = {
